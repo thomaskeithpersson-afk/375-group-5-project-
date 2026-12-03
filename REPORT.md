@@ -207,11 +207,56 @@ Design 3 is therefore selected as the final design. It scores highest on every o
 
 #### 3.3.1 Components
 
-*To be completed for the December 3 deliverable.*
+The final design was implemented in Java 17 using the Model View Controller architecture, exactly as selected in Section 3.3. Each component has a single job, and each one is tested with the technique that suits it best. Fig. 1 shows how the components are connected, and the table below lists the purpose of each component and how it was tested.
+
+```mermaid
+flowchart LR
+    U([Student]) --> V["View<br>BudgetView"]
+    V --> C["Controller<br>BudgetController"]
+    C --> IV["Input validator<br>InputValidator"]
+    C --> M["Model<br>Budget, Category, Expense,<br>BudgetStatus"]
+    C --> R{{"Repository interface<br>BudgetRepository"}}
+    R --> FR["FileBudgetRepository"]
+    R --> MR["InMemoryBudgetRepository<br>used by unit tests"]
+    FR --> F[("Data file in the<br>user's home folder")]
+    CL["Clock"] --> IV
+    A["App launcher"] --> C
+    A --> V
+```
+
+*Fig. 1. Block diagram of the final design, showing how the components are connected.*
+
+| Component | Purpose | Testing method |
+| --- | --- | --- |
+| `BudgetView` | The window. It shows the budget summary, the expense list and the forms, and it shows warnings and errors in dialogs. It contains no rules of its own and only forwards what the user types to the controller. | Use case testing through the controller, and a manual check of the window |
+| `BudgetController` | Receives every user action, checks the input with the validator, asks the model to make the change, saves the budget, and builds the message for the user. | Decision table testing, use case testing, and integration testing |
+| `InputValidator` | Checks every amount, limit, date, category name and description before it reaches the model. It reads today's date from a clock that is passed in. | Equivalence class testing and boundary value testing |
+| `Budget` | Holds every category and expense, and records, edits and deletes expenses while keeping each category's total correct. | Path testing, data flow testing, and integration testing |
+| `Category` | Holds a spending limit and the amount spent, and decides the status of the category in one method. | Boundary value testing, decision table testing, and state transition testing |
+| `Expense` | Holds one expense. It cannot be changed after it is created, so an edit replaces it. | Unit testing |
+| `BudgetStatus` | The three states of a category, Under Limit, Near Limit and Over Limit. | State transition testing |
+| `BudgetRepository` | The interface for saving and loading. `FileBudgetRepository` writes a text file on the user's computer, and `InMemoryBudgetRepository` keeps the budget in memory for tests. | Integration testing, using a temporary folder for the file repository |
+| `App` | Starts the program and connects the real file repository, the system clock, the controller and the window. | Manual testing |
+
+Fig. 2 shows the finished window. The budget summary at the top shows each category with its limit, the amount spent, the funds that remain and its status in colour, while the forms on the left are used to create categories and record expenses. The expense list at the bottom can be filtered by category and by date.
+
+![Fig. 2. The main window of the Budget Expense Tracker](docs/app-screenshot.png)
+
+*Fig. 2. The main window of the Budget Expense Tracker with four categories in different states.*
 
 #### 3.3.2 Environmental, Societal, Safety, and Economic Considerations
 
-*To be completed for the December 3 deliverable.*
+**Economic.** The application was built only with free and open source tools, namely Java, JUnit 5 [2], Maven and the JaCoCo coverage library [3], so the project cost nothing to develop and costs the user nothing to install or run. This satisfies constraint C1. Unlike many commercial budgeting applications, it has no subscription and no paid features, which matters for students who are already on a tight budget.
+
+**Societal.** The application is aimed at students who are managing their own money for the first time. It uses plain language in every message, it shows the remaining funds in each category at a glance, and it warns the user at 80 percent of a limit so that there is still time to change their spending. It runs on an ordinary laptop with only the free Java runtime installed, which satisfies constraint C5, so no student is excluded by cost or hardware.
+
+**Safety, security and ethics.** Financial data is personal, so the design keeps it entirely on the user's own computer. The application needs no account, never opens a network connection, and contains no advertising, tracking or data collection, which satisfies constraints C2 and C4. To protect the data from loss, the budget is first written to a temporary file and then moved into place, so a crash part way through saving cannot leave a half written file. If the data file is ever damaged, the application reports the exact line instead of starting with wrong balances. Money is stored with the BigDecimal type [4], so balances are always exact to the cent.
+
+**Reliability.** The application was developed with test driven development, and the full suite of 164 test cases passes with no failures, which satisfies constraint C3. The tests also confirm that no rejected input can change a stored balance.
+
+**Environmental and sustainability.** Because the application runs entirely on the user's own computer, it needs no server that runs all day and no cloud storage, which satisfies constraint C6. It is a small program that uses very little memory and processing power, and it can run for years on existing hardware without updates to any online service.
+
+---
 
 #### 3.3.3 Test Cases and Results
 
@@ -334,5 +379,46 @@ The critical path is therefore T1, T3, T4, T5, T6, T8, T9, T10, T13, T16 and T17
 
 ## 8 Appendix
 
-*Additional information, if any is needed.*
+### 8.1 How to Install and Run the Application
 
+The application needs the free Java Development Kit, version 17 or newer, and Apache Maven. Both are available for Windows and Linux at no cost.
+
+1. Download or clone this repository, and open a terminal in the project folder.
+2. Run the tests with the command below. All 164 tests should pass.
+
+   ```
+   mvn test
+   ```
+
+3. Build and start the application with the commands below.
+
+   ```
+   mvn package
+   java -jar target/budget-expense-tracker-1.0.0.jar
+   ```
+
+4. The application can also be started from an IDE such as IntelliJ IDEA or Eclipse by opening the project as a Maven project and running the class `ca.uregina.budgettracker.App`.
+
+The data is saved automatically after every change in a folder called `BudgetExpenseTracker` inside the user's home folder. To use a different data file, give its path when starting the application, for example `java -jar target/budget-expense-tracker-1.0.0.jar mydata.txt`.
+
+### 8.2 How to Use the Application
+
+1. **Create a category.** Type a name, such as Groceries, and a limit, such as 400, in the New category form, then click Add category.
+2. **Record an expense.** Type the amount, check the date, which is filled in with today's date, choose the category, add a description if you like, and click Record expense. A warning appears when the category reaches 80 percent of its limit and again if it goes over.
+3. **Check the summary.** The Budget summary table shows each category's limit, the amount spent, the funds that remain and its status in green, orange or red.
+4. **Edit or delete an expense.** Select an expense in the Expenses list, then click Edit expense or Delete expense. The category totals update straight away.
+5. **Change or delete a category.** Select a category in the summary, then click Change limit or Delete category. Deleting a category also deletes its expenses.
+6. **Filter the expense list.** Choose a category, type a start date and an end date if needed, and click Apply filter.
+
+### 8.3 Project Structure
+
+| Folder or file | Contents |
+| --- | --- |
+| `src/main/java/ca/uregina/budgettracker/model` | Budget, Category, Expense, BudgetStatus and Money |
+| `src/main/java/ca/uregina/budgettracker/validation` | InputValidator and ValidationResult |
+| `src/main/java/ca/uregina/budgettracker/repository` | The repository interface and its file and memory versions |
+| `src/main/java/ca/uregina/budgettracker/controller` | BudgetController and the result classes passed to the view |
+| `src/main/java/ca/uregina/budgettracker/view` | The Swing window |
+| `src/test/java/ca/uregina/budgettracker` | The test suite, with one folder for each testing technique |
+| `TESTING.md` | The test plan |
+| `pom.xml` | The Maven build file |
