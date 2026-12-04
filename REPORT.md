@@ -298,11 +298,43 @@ Fig. 2 shows the finished window. The budget summary at the top shows each categ
 
 ### 4.3 Meeting 3
 
-*To be completed.*
+| | |
+| --- | --- |
+| **Time** | Friday, October 2, 2026, from 3.30 pm to 4.30 pm |
+| **Agenda** | Review of Section 2.2, and distribution of the design tasks for Deliverable 3 |
+
+| Team Member | Previous Task | Completion State | Next Task |
+| --- | --- | --- | --- |
+| Thomas Persson | Write the Constraints, Section 2.2.3 | 100% | Write Design 1 and its deficiencies, Section 3.1 |
+| Aldan Henry | Build the Gantt chart and the schedule, Section 5 | 100% | Write Design 2 and its remaining deficiencies, Section 3.2 |
+| Wei Wen Darren Liow | Write the Functions and Objectives, Sections 2.2.1 and 2.2.2 | 100% | Write Design 3 and the decision matrix, Section 3.3 |
 
 ### 4.4 Meeting 4
 
-*To be completed.*
+| | |
+| --- | --- |
+| **Time** | Friday, October 16, 2026, from 3.30 pm to 4.30 pm |
+| **Agenda** | Review of Deliverable 3, and distribution of the implementation tasks |
+
+| Team Member | Previous Task | Completion State | Next Task |
+| --- | --- | --- | --- |
+| Thomas Persson | Write Design 1 and its deficiencies, Section 3.1 | 100% | Implement the model classes with test driven development |
+| Aldan Henry | Write Design 2 and its remaining deficiencies, Section 3.2 | 100% | Implement the window and the launcher |
+| Wei Wen Darren Liow | Write Design 3 and the decision matrix, Section 3.3 | 100% | Set up the Maven project, and implement the controller, the validator and the repositories |
+
+### 4.5 Meeting 5
+
+| | |
+| --- | --- |
+| **Time** | Friday, November 20, 2026, from 3.30 pm to 4.30 pm |
+| **Agenda** | Review of the implementation, and distribution of the testing and documentation tasks |
+
+| Team Member | Previous Task | Completion State | Next Task |
+| --- | --- | --- | --- |
+| Thomas Persson | Implement the model classes with test driven development | 100% | Path testing, data flow testing and state transition testing |
+| Aldan Henry | Implement the window and the launcher | 100% | Use case testing, integration testing and the manual check of the window |
+| Wei Wen Darren Liow | Set up the Maven project, and implement the controller, the validator and the repositories | 100% | Boundary value, equivalence class and decision table testing, TESTING.md and Section 3.3 |
+
 
 ---
 
@@ -321,21 +353,21 @@ gantt
     T3 Problem definition              :done, crit, t3, after t1, 7d
     T4 Design requirements             :done, crit, t4, after t2 t3, 7d
     section Design
-    T5 Solution 1                      :crit, t5, after t4, 7d
-    T6 Solution 2                      :crit, t6, after t5, 7d
-    T7 Repository and project setup    :t7, after t4, 7d
-    T8 Final design selection          :crit, t8, after t6, 7d
+    T5 Solution 1                      :done, crit, t5, after t4, 7d
+    T6 Solution 2                      :done, crit, t6, after t5, 7d
+    T7 Repository and project setup    :done, t7, after t4, 7d
+    T8 Final design selection          :done, crit, t8, after t6, 7d
     section Implementation
-    T9 Model with TDD                  :crit, t9, after t7 t8, 21d
-    T10 Controller                     :crit, t10, after t9, 7d
-    T11 View                           :t11, after t9, 10d
+    T9 Model with TDD                  :done, crit, t9, after t7 t8, 21d
+    T10 Controller                     :done, crit, t10, after t9, 7d
+    T11 View                           :done, t11, after t9, 10d
     section Testing
-    T12 Path and data flow             :t12, after t9, 14d
-    T13 Black box testing              :crit, t13, after t10, 14d
-    T14 Integration testing            :t14, after t10 t11, 7d
-    T15 Use case testing               :t15, after t11, 7d
+    T12 Path and data flow             :done, t12, after t9, 14d
+    T13 Black box testing              :done, crit, t13, after t10, 14d
+    T14 Integration testing            :done, t14, after t10 t11, 7d
+    T15 Use case testing               :done, t15, after t11, 7d
     section Reporting
-    T16 TESTING.md and Section 3.3     :crit, t16, after t12 t13 t14 t15, 7d
+    T16 TESTING.md and Section 3.3     :done, crit, t16, after t12 t13 t14 t15, 7d
     T17 Final review and submission    :crit, t17, after t16, 4d
 ```
 
@@ -347,21 +379,22 @@ The table below lists the same tasks with their predecessors, their duration and
 | T2 | Write the business case | T1 | 6 days | 1 day | Complete |
 | T3 | Write the problem definition, Section 2.1 | T1 | 7 days | 0 days | Complete |
 | T4 | Write the design requirements, Section 2.2 | T2, T3 | 7 days | 0 days | Complete |
-| T5 | Design Solution 1, Section 3.1 | T4 | 7 days | 0 days | Not started |
-| T6 | Design Solution 2, Section 3.2 | T5 | 7 days | 0 days | Not started |
-| T7 | Set up the repository, the Java project and JUnit | T4 | 7 days | 14 days | Not started |
-| T8 | Select the final design, Solution 3 | T6 | 7 days | 0 days | Not started |
-| T9 | Implement the model with test driven development | T7, T8 | 21 days | 0 days | Not started |
-| T10 | Implement the controller | T9 | 7 days | 0 days | Not started |
-| T11 | Implement the view | T9 | 10 days | 4 days | Not started |
-| T12 | Path and data flow testing | T9 | 14 days | 7 days | Not started |
-| T13 | Boundary value, equivalence class, decision table and state transition testing | T10 | 14 days | 0 days | Not started |
-| T14 | Integration testing | T10, T11 | 7 days | 4 days | Not started |
-| T15 | Use case testing | T11 | 7 days | 4 days | Not started |
-| T16 | Write TESTING.md and Section 3.3 | T12, T13, T14, T15 | 7 days | 0 days | Not started |
-| T17 | Final review and submission | T16 | 4 days | 0 days | Not started |
+| T5 | Design Solution 1, Section 3.1 | T4 | 7 days | 0 days | Complete |
+| T6 | Design Solution 2, Section 3.2 | T5 | 7 days | 0 days | Complete |
+| T7 | Set up the repository, the Java project and JUnit | T4 | 7 days | 14 days | Complete |
+| T8 | Select the final design, Solution 3 | T6 | 7 days | 0 days | Complete |
+| T9 | Implement the model with test driven development | T7, T8 | 21 days | 0 days | Complete |
+| T10 | Implement the controller | T9 | 7 days | 0 days | Complete |
+| T11 | Implement the view | T9 | 10 days | 4 days | Complete |
+| T12 | Path and data flow testing | T9 | 14 days | 7 days | Complete |
+| T13 | Boundary value, equivalence class, decision table and state transition testing | T10 | 14 days | 0 days | Complete |
+| T14 | Integration testing | T10, T11 | 7 days | 4 days | Complete |
+| T15 | Use case testing | T11 | 7 days | 4 days | Complete |
+| T16 | Write TESTING.md and Section 3.3 | T12, T13, T14, T15 | 7 days | 0 days | Complete |
+| T17 | Final review and submission | T16 | 4 days | 0 days | In progress |
 
-The critical path is therefore T1, T3, T4, T5, T6, T8, T9, T10, T13, T16 and T17. Any delay to one of these tasks moves the final submission by the same amount, so the team reviews its progress on these tasks at every weekly meeting.
+The critical path is therefore T1, T3, T4, T5, T6, T8, T9, T10, T13, T16 and T17. Any delay to one of these tasks moves the final submission by the same amount, so the team reviews its progress on these tasks at every weekly meeting. Every task up to T16 is now complete, and only the final review and submission in T17 remains before December 7.
+
 
 ---
 
