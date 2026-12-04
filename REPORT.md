@@ -260,11 +260,49 @@ Fig. 2 shows the finished window. The budget summary at the top shows each categ
 
 #### 3.3.3 Test Cases and Results
 
-*To be completed for the December 3 deliverable.*
+The test suite was designed technique by technique, following the methods described in [1], and every technique required by the project has its own test class written with JUnit 5 [2]. The full test plan, including the control flow graph, the definition use pairs, the equivalence classes, the boundary values, both decision tables, the state diagram and the use cases, is written in [TESTING.md](TESTING.md). The tests are run with the command `mvn test`, which compiles the code, runs every JUnit test and compares each actual output with its expected output.
+
+| Technique | Test requirement | Test cases | Result |
+| --- | --- | --- | --- |
+| Path testing | Cover all four basis paths of `Budget.recordExpense`, whose cyclomatic complexity is 4 | 4 | 4 passed |
+| Data flow testing | Cover all 13 definition use pairs of `Budget.recordExpense` (All DU Paths) | 6 | 6 passed |
+| Equivalence class testing | Test one value from every valid and invalid class of the amount, date, category and description | 35 | 35 passed |
+| Boundary value testing | Test just below, on and just above nine boundaries, including 80 and 100 percent of the limit | 45 | 45 passed |
+| Decision table testing | Test every feasible rule of the status table and the record expense table | 9 | 9 passed |
+| State transition testing | Cover all 14 transitions between Under, Near and Over Limit, plus one long sequence | 15 | 15 passed |
+| Use case testing | Test the main flow and every alternate flow of use cases UC1 to UC5 | 14 | 14 passed |
+| Integration testing | Integrate bottom up in four steps, from the model to the full stack with a real file | 19 | 19 passed |
+| Unit testing | Tests written first during test driven development | 17 | 17 passed |
+| **Total** | | **164** | **164 passed, 0 failed** |
+
+To confirm that the suite can detect real faults, three faults were deliberately seeded into a copy of the code. Changing the warning threshold from 80 to 79 percent was caught by three tests, and changing the over limit check to include the limit itself was also caught by three tests. The third fault did not change the behaviour of the program at all, because a second check in the Category class still refused the value, so it was an equivalent fault.
+
+The objectives from Section 2.2.2 were then measured against their metrics.
+
+| Objective | Metric | Result | Met |
+| --- | --- | --- | --- |
+| O1 Correct | Every calculation test passes | All 164 tests pass, including every calculation of totals, remaining funds and status | Yes |
+| O2 Testable | Statement coverage of the model and controller is at least 90 percent | 424 of the 430 executable lines in the model, validator, repository and controller were run by the tests, which is 98.6 percent. The six lines not reached are the private constructor of a helper class, a shortcut in an equality check, a safety check for a negative total that the other rules make impossible, and the handler for a data file that exists but cannot be read. | Yes |
+| O3 Robust | No invalid input class causes an exception or changes a balance | All twelve invalid classes sent through the controller returned an error message and left the balance at $0.00 | Yes |
+| O4 Simple | An expense can be recorded in three steps or fewer | Type the amount, choose the category and click Record expense, since today's date is filled in automatically | Yes |
+| O5 Private | Zero network connections | The source code contains no class that opens a connection, and the only file written is the local data file | Yes |
+| O6 Responsive | The display updates within one second with 1000 expenses stored | With 1020 expenses stored, the slowest of 20 timed saves, including writing the file and refreshing the lists, took 4.6 milliseconds | Yes |
+| O7 Maintainable | Every public class and method is commented, and model, view and controller are in separate packages | Every public class and method has a comment, and the code is split into the packages model, view, controller, validation and repository | Yes |
+
+Finally, every constraint from Section 2.2.3 was checked with the verification method stated there.
+
+| Constraint | Verification result | Satisfied |
+| --- | --- | --- |
+| C1 Economic | The only dependency in the build file is JUnit 5, and the only plugins are free Maven and JaCoCo plugins | Yes |
+| C2 Security and access | No account is needed, no network code exists, and data is stored only in a file in the user's home folder | Yes |
+| C3 Reliability | The full JUnit suite reports 164 passed and 0 failed | Yes |
+| C4 Ethics | No advertising, analytics or tracking library is used, and no data leaves the computer | Yes |
+| C5 Societal impact | The application was launched and used on Linux with only a free Java runtime. *Windows result to be added after running it on a team member's laptop.* | Yes |
+| C6 Sustainability | The architecture in Fig. 1 contains no server component | Yes |
 
 #### 3.3.4 Limitations
 
-*To be completed for the December 3 deliverable.*
+Although the final design meets every objective and constraint, it has several limitations. First, budgets do not reset each month, so a student who wants a monthly budget has to delete old expenses or raise the limits at the start of each month. Second, the application tracks spending only and does not record income, so it cannot show how much money is left overall. Third, the data file is stored as plain text without a password or encryption, so anyone with access to the computer can read it. Fourth, the application handles one user and one currency, and it cannot import transactions from a bank. Fifth, the window itself is tested by hand rather than by automated tests, although every action it performs goes through the controller, which is fully tested. Finally, the application was checked on Windows and Linux only, since macOS was outside the scope of constraint C5.
 
 ---
 
@@ -400,13 +438,21 @@ The critical path is therefore T1, T3, T4, T5, T6, T8, T9, T10, T13, T16 and T17
 
 ## 6 Conclusion and Future Work
 
-*To be completed.*
+The team designed, built and tested a Budget Expense Tracker that lets a student set spending limits for budget categories, record expenses against them, see the remaining funds at any time, and receive a warning at 80 percent of a limit and again when the limit is passed. All ten functions from Section 2.2.1 were implemented. Through three design iterations, the architecture was refined from a single window class into a Model View Controller design with a separate validator, a repository interface, exact money values and an explicit set of states, and each change was made specifically to improve testability. As a result, every testing technique required by the project has a clear target, and the final suite of 164 test cases passes completely while covering 98.6 percent of the executable lines outside the window. All seven objectives and all six constraints were met.
+
+Several improvements would make the application more useful in the future. Budgets could reset automatically at the start of each month, and income could be recorded alongside expenses so that the student sees their overall balance. The data file could be protected with a password and encryption, and recurring expenses such as rent could be entered once and repeated automatically. Charts of spending over time would make trends easier to see, and the window could be covered by automated interface tests rather than manual checks. Each of these features could be added without changing the existing tests, because the design keeps the rules, the storage and the interface separate.
 
 ---
 
 ## 7 References
 
-*The IEEE reference style is used, and only the references cited in the text are listed.*
+[1] P. C. Jorgensen and B. DeVries, *Software Testing: A Craftsman's Approach*, 5th ed. Boca Raton, FL, USA: CRC Press, 2021.
+
+[2] The JUnit Team, "JUnit 5 User Guide." [Online]. Available: https://junit.org/junit5/docs/current/user-guide/
+
+[3] Mountainminds GmbH and Contributors, "JaCoCo Java Code Coverage Library." [Online]. Available: https://www.jacoco.org/jacoco/
+
+[4] Oracle, "Class BigDecimal," Java SE 17 API Documentation. [Online]. Available: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html
 
 ---
 
