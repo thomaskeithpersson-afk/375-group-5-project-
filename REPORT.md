@@ -297,7 +297,7 @@ Finally, every constraint from Section 2.2.3 was checked with the verification m
 | C2 Security and access | No account is needed, no network code exists, and data is stored only in a file in the user's home folder | Yes |
 | C3 Reliability | The full JUnit suite reports 164 passed and 0 failed | Yes |
 | C4 Ethics | No advertising, analytics or tracking library is used, and no data leaves the computer | Yes |
-| C5 Societal impact | The application was launched and used on Linux with only a free Java runtime. *Windows result to be added after running it on a team member's laptop.* | Yes |
+| C5 Societal impact | The application was launched and used on Linux and on Windows with only a free Java runtime, as shown in docs/app-screenshot-windows.png. | Yes |
 | C6 Sustainability | The architecture in Fig. 1 contains no server component | Yes |
 
 #### 3.3.4 Limitations
