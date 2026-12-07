@@ -308,7 +308,7 @@ The objectives from Section 2.2.2 were then measured against their metrics.
 | Objective | Metric | Result | Met |
 | --- | --- | --- | --- |
 | O1 Correct | Every calculation test passes | All 164 tests pass, including every calculation of totals, remaining funds and status | Yes |
-| O2 Testable | Statement coverage of the model and controller is at least 90 percent | 424 of the 430 executable lines in the model, validator, repository and controller were run by the tests, which is 98.6 percent. The six lines not reached are the private constructor of a helper class, a shortcut in an equality check, a safety check for a negative total that the other rules make impossible, and the handler for a data file that exists but cannot be read. | Yes |
+| O2 Testable | Statement coverage of the model and controller is at least 90 percent | JaCoCo reports that the tests run 425 of the 428 lines in the model, validation, repository and controller packages, which is 99.3 percent, as shown in Fig. 7. | Yes |
 | O3 Robust | No invalid input class causes an exception or changes a balance | All twelve invalid classes sent through the controller returned an error message and left the balance at $0.00 | Yes |
 | O4 Simple | An expense can be recorded in three steps or fewer | Type the amount, choose the category and click Record expense, since today's date is filled in automatically | Yes |
 | O5 Private | Zero network connections | The source code contains no class that opens a connection, and the only file written is the local data file | Yes |
