@@ -240,9 +240,25 @@ flowchart LR
 
 Fig. 2 shows the finished window. The budget summary at the top shows each category with its limit, the amount spent, the funds that remain and its status in colour, while the forms on the left are used to create categories and record expenses. The expense list at the bottom can be filtered by category and by date.
 
-![Fig. 2. The main window of the Budget Expense Tracker](docs/app-screenshot.png)
+![Fig. 2. The main window of the Budget Expense Tracker](docs/main-window.png)
 
-*Fig. 2. The main window of the Budget Expense Tracker with a category giving an 80% spent warning.*
+*Fig. 2. The main window of the Budget Expense Tracker running on Windows, with the Groceries category near its limit.*
+
+Fig. 3 shows the warning that appears when an expense brings a category to 80 percent of its limit. The warning is shown in a dialog so that the user cannot miss it, and the same message stays in the status bar at the bottom of the window after the dialog is closed.
+
+![Fig. 3. The near limit warning](docs/app-screenshot.png)
+
+*Fig. 3. The warning shown when the food category reaches 85 percent of its limit.*
+
+When spending passes the limit, the status turns red and the remaining funds become negative, as shown in Fig. 4. Invalid input is never saved. Instead, an error dialog explains what is wrong, as shown in Fig. 5 for an amount typed as letters.
+
+![Fig. 4. A category over its limit](docs/over-limit.png)
+
+*Fig. 4. A category over its limit, shown in red with negative remaining funds.*
+
+![Fig. 5. The error shown for an invalid amount](docs/error-dialog.png)
+
+*Fig. 5. The error dialog shown when the amount is not a number.*
 
 #### 3.3.2 Environmental, Societal, Safety, and Economic Considerations
 
@@ -275,6 +291,16 @@ The test suite was designed technique by technique, following the methods descri
 | Unit testing | Tests written first during test driven development | 17 | 17 passed |
 | **Total** | | **164** | **164 passed, 0 failed** |
 
+Fig. 6 shows the full suite running in IntelliJ IDEA with every test passing, and Fig. 7 shows the coverage report produced by JaCoCo [3] when the command `mvn verify` is run.
+
+![Fig. 6. All tests passing in IntelliJ IDEA](docs/test-results.png)
+
+*Fig. 6. The result of running the full test suite in IntelliJ IDEA.*
+
+![Fig. 7. The JaCoCo coverage report](docs/coverage-report.png)
+
+*Fig. 7. The JaCoCo coverage report for the model, validation, repository and controller packages.*
+
 To confirm that the suite can detect real faults, three faults were deliberately seeded into a copy of the code. Changing the warning threshold from 80 to 79 percent was caught by three tests, and changing the over limit check to include the limit itself was also caught by three tests. The third fault did not change the behaviour of the program at all, because a second check in the Category class still refused the value, so it was an equivalent fault.
 
 The objectives from Section 2.2.2 were then measured against their metrics.
@@ -297,7 +323,7 @@ Finally, every constraint from Section 2.2.3 was checked with the verification m
 | C2 Security and access | No account is needed, no network code exists, and data is stored only in a file in the user's home folder | Yes |
 | C3 Reliability | The full JUnit suite reports 164 passed and 0 failed | Yes |
 | C4 Ethics | No advertising, analytics or tracking library is used, and no data leaves the computer | Yes |
-| C5 Societal impact | The application was launched and used on Linux and on Windows with only a free Java runtime, as shown in Fig. 2. | Yes |
+| C5 Societal impact | The application was launched and used on Linux and on Windows with only a free Java runtime, as shown in Fig. 2 and Fig. 3. | Yes |
 | C6 Sustainability | The architecture in Fig. 1 contains no server component | Yes |
 
 #### 3.3.4 Limitations
@@ -373,6 +399,19 @@ Although the final design meets every objective and constraint, it has several l
 | Aldan Henry | Implement the window and the launcher | 100% | Use case testing, integration testing and the manual check of the window |
 | Wei Wen Darren Liow | Set up the Maven project, and implement the controller, the validator and the repositories | 100% | Boundary value, equivalence class and decision table testing, TESTING.md and Section 3.3 |
 
+### 4.6 Meeting 6
+
+| | |
+| --- | --- |
+| **Time** | Sunday, December 6, 2026, from 10.30 pm to 11.00 pm |
+| **Agenda** | Review of Deliverable 4, and distribution of the final review tasks before the final submission |
+
+| Team Member | Previous Task | Completion State | Next Task |
+| --- | --- | --- | --- |
+| Thomas Persson | Path testing, data flow testing and state transition testing | 100% | Refresh the window before warnings appear, add screenshots of the over limit and error states, and expand the README |
+| Aldan Henry | Use case testing, integration testing and the manual check of the window | 100% | Run the full test suite and the JaCoCo coverage report, and add both screenshots as evidence |
+| Wei Wen Darren Liow | Boundary value, equivalence class and decision table testing, TESTING.md and Section 3.3 | 100% | Update the report for the final review, check the repository, and make the final submission |
+
 
 ---
 
@@ -406,7 +445,7 @@ gantt
     T15 Use case testing               :done, t15, after t11, 7d
     section Reporting
     T16 TESTING.md and Section 3.3     :done, crit, t16, after t12 t13 t14 t15, 7d
-    T17 Final review and submission    :crit, t17, after t16, 4d
+    T17 Final review and submission    :done, crit, t17, after t16, 4d
 ```
 
 The table below lists the same tasks with their predecessors, their duration and their slack. Slack is the number of days a task can be delayed without delaying the final submission, so a task with zero slack lies on the critical path.
@@ -429,9 +468,9 @@ The table below lists the same tasks with their predecessors, their duration and
 | T14 | Integration testing | T10, T11 | 7 days | 4 days | Complete |
 | T15 | Use case testing | T11 | 7 days | 4 days | Complete |
 | T16 | Write TESTING.md and Section 3.3 | T12, T13, T14, T15 | 7 days | 0 days | Complete |
-| T17 | Final review and submission | T16 | 4 days | 0 days | In progress |
+| T17 | Final review and submission | T16 | 4 days | 0 days | Complete |
 
-The critical path is therefore T1, T3, T4, T5, T6, T8, T9, T10, T13, T16 and T17. Any delay to one of these tasks moves the final submission by the same amount, so the team reviews its progress on these tasks at every weekly meeting. Every task up to T16 is now complete, and only the final review and submission in T17 remains before December 7.
+The critical path is therefore T1, T3, T4, T5, T6, T8, T9, T10, T13, T16 and T17. Any delay to one of these tasks moves the final submission by the same amount, so the team reviews its progress on these tasks at every weekly meeting. Every task, including the final review and submission in T17, is now complete, and the project finished on schedule for the final submission on December 7.
 
 
 ---
