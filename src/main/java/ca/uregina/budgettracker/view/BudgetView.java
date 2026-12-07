@@ -279,9 +279,13 @@ public final class BudgetView extends JFrame {
      * Shows the result of an action and refreshes the tables. Warnings and errors are
      * shown in a dialog so the user cannot miss them (function F7).
      *
+     * <p>The tables are refreshed before any dialog opens, so the summary behind a
+     * warning already shows the new totals and status.</p>
+     *
      * @return true when the action was carried out
      */
     private boolean show(OperationResult result) {
+        refresh();
         statusBar.setText(result.getMessage());
         switch (result.getKind()) {
             case ERROR:
@@ -298,7 +302,6 @@ public final class BudgetView extends JFrame {
                 statusBar.setForeground(UNDER_COLOUR);
                 break;
         }
-        refresh();
         return result.isSuccessful();
     }
 
